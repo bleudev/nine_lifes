@@ -1,8 +1,8 @@
 @file:Suppress("unused")
 
 plugins {
-    kotlin("jvm") version "2.4.21"
-    kotlin("plugin.serialization") version "2.4.21"
+    kotlin("jvm") version "2.5.0"
+    kotlin("plugin.serialization") version "2.5.0"
     id("net.fabricmc.fabric-loom") version "1.19.7" apply false
     id("com.modrinth.minotaur") version "2.10.0" apply false
     id("me.modmuss50.mod-publish-plugin") version "2.2.0" apply false
