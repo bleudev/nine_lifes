@@ -10,8 +10,8 @@ import com.mojang.renderpearl.api.pipeline.BlendFunction
 import com.mojang.renderpearl.api.pipeline.ColorTargetState
 import com.mojang.renderpearl.api.pipeline.DepthStencilState
 import com.mojang.renderpearl.api.pipeline.PrimitiveTopology
-import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderContext
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents
+import net.fabricmc.fabric.api.client.rendering.v1.level.LevelSubmitContext
 import net.minecraft.client.renderer.BindGroupLayouts
 import net.minecraft.client.renderer.SubmitNodeCollector
 import net.minecraft.client.renderer.pipeline.RenderPipelines
@@ -77,7 +77,7 @@ class GlowRenderer {
     }
 
     private val submissionPoseStack = PoseStack()
-    private fun submitAll(context: LevelRenderContext) {
+    private fun submitAll(context: LevelSubmitContext) {
         val camera = context.levelState().cameraRenderState
         val collector = context.submitNodeCollector()
         for (glow in glowStateMap.values) {
@@ -123,7 +123,7 @@ class GlowRenderer {
     }
 
     fun submitAt(
-        context: LevelRenderContext,
+        context: LevelSubmitContext,
         position: Vec3,
         glowState: GlowState
     ) {

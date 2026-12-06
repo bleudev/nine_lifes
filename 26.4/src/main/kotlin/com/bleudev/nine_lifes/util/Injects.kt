@@ -5,9 +5,14 @@ import com.bleudev.nine_lifes.custom.NLDamageTypes
 import com.bleudev.nine_lifes.custom.NLEnchantments
 import com.bleudev.nine_lifes.custom.NLMobEffects
 import com.mojang.brigadier.builder.ArgumentBuilder
+import com.mojang.brigadier.builder.RequiredArgumentBuilder
 import com.mojang.brigadier.suggestion.SuggestionsBuilder
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking
+import net.minecraft.commands.CommandPermissionLevels
 import net.minecraft.commands.CommandSourceStack
+import net.minecraft.commands.Commands
+import net.minecraft.commands.suggestions.ServerOnlyCustomSuggestion
+import net.minecraft.commands.suggestions.SuggestionProviders
 import net.minecraft.core.HolderGetter
 import net.minecraft.core.component.DataComponents
 import net.minecraft.core.registries.Registries
@@ -15,7 +20,6 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload
 import net.minecraft.server.MinecraftServer
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.server.level.ServerPlayer
-import net.minecraft.server.permissions.Permissions
 import net.minecraft.stats.Stats
 import net.minecraft.world.InteractionHand
 import net.minecraft.world.damagesource.DamageSource
@@ -144,7 +148,10 @@ fun ItemStack.isCharged(level: LevelReader): Boolean = this.isCharged(level.regi
 
 // Commands
 fun <T : ArgumentBuilder<CommandSourceStack, T>> ArgumentBuilder<CommandSourceStack, T>.requiresAdmin(): T =
-    requires { it.permissions().hasPermission(Permissions.COMMANDS_ADMIN) }
+    requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_ADMINS))
+fun <T : Any> RequiredArgumentBuilder<CommandSourceStack, T>.suggestsServerOnly(suggestion: ServerOnlyCustomSuggestion): RequiredArgumentBuilder<CommandSourceStack, T> {
+    return suggests(SuggestionProviders.serverOnly(suggestion))
+}
 
 fun SuggestionsBuilder.suggestMany(vararg integers: Int) = this.apply { for (i in integers) this.suggest(i) }
 

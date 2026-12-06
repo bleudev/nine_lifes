@@ -1,9 +1,9 @@
 @file:Suppress("unused")
 
 plugins {
-    kotlin("jvm") version "2.4.21"
-    kotlin("plugin.serialization") version "2.4.21"
-    id("net.fabricmc.fabric-loom") version "1.19.3" apply false
+    kotlin("jvm") version "2.5.0"
+    kotlin("plugin.serialization") version "2.5.0"
+    id("net.fabricmc.fabric-loom") version "1.19.7" apply false
     id("com.modrinth.minotaur") version "2.10.0" apply false
     id("me.modmuss50.mod-publish-plugin") version "2.2.0" apply false
     id("maven-publish")
@@ -59,8 +59,8 @@ prConfigure("26.3", "26.4", d()
     .yacl("3.9.7+26.3-fabric")
     .modmenu("21.0.0")
 )
-prConfigure("26.4".snapshot(7), "27.1", d()
-    .fabric("0.165.4+26.4")
-    .yacl("3.9.10+26.4-fabric")
-    .modmenu("22.0.0-alpha.3")
+prConfigure("26.4".rc(1), "27.1", d()
+    .fabric("0.169.0+26.4")
+    .yacl("3.9.11+26.4-fabric")
+    .modmenu("22.0.0-beta.2")
 )

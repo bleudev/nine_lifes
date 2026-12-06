@@ -6,20 +6,21 @@ import net.fabricmc.fabric.api.event.Event
 import net.fabricmc.fabric.api.event.EventFactory
 import org.joml.Vector3fc
 import org.joml.Vector4f
+import kotlin.reflect.KClass
 
 @Environment(EnvType.CLIENT)
 object ClientEnvironmentSetupEvents {
     @JvmField
-    val FOG_COLOR: Event<FogColor> = createLayerEvent(FogColor::class.java)
+    val FOG_COLOR: Event<FogColor> = createLayerEvent(FogColor::class)
     @JvmField
-    val SKY_COLOR: Event<SkyColor> = createLayerEvent(SkyColor::class.java)
+    val SKY_COLOR: Event<SkyColor> = createLayerEvent(SkyColor::class)
     @JvmField
-    val FOG_START: Event<FogStart> = createLayerEvent(FogStart::class.java)
+    val FOG_START: Event<FogStart> = createLayerEvent(FogStart::class)
     @JvmField
-    val FOG_END: Event<FogEnd> = createLayerEvent(FogEnd::class.java)
+    val FOG_END: Event<FogEnd> = createLayerEvent(FogEnd::class)
 
-    private fun <V> createLayerEvent(type: Class<EventLayer<V>>): Event<EventLayer<V>> =
-        EventFactory.createArrayBacked(type) { callbacks -> { original, current ->
+    private fun <V> createLayerEvent(type: KClass<EventLayer<V>>): Event<EventLayer<V>> =
+        EventFactory.createArrayBacked(type.java) { callbacks -> { original, current ->
             var current = current
             for (callback in callbacks) {
                 current = callback(original, current)

@@ -4,7 +4,6 @@ import com.bleudev.nine_lifes.*
 import com.bleudev.nine_lifes.config.game.NLGameConfigManager
 import com.bleudev.nine_lifes.custom.packet.payload.OpenGameConfigEditScreen
 import com.bleudev.nine_lifes.util.*
-import com.mojang.brigadier.arguments.IntegerArgumentType
 import com.mojang.brigadier.builder.RequiredArgumentBuilder
 import com.mojang.brigadier.context.CommandContext
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback
@@ -12,6 +11,7 @@ import net.minecraft.ChatFormatting
 import net.minecraft.commands.CommandSourceStack
 import net.minecraft.commands.Commands
 import net.minecraft.commands.arguments.EntityArgument
+import net.minecraft.commands.arguments.IntegerArgument
 import net.minecraft.commands.arguments.selector.EntitySelector
 import net.minecraft.network.chat.Component
 import net.minecraft.network.chat.MutableComponent
@@ -47,9 +47,9 @@ object NLCommands {
     val playersArgument: RequiredArgumentBuilder<CommandSourceStack, EntitySelector> = Commands
         .argument("players", EntityArgument.players())
     val lifesArgument: RequiredArgumentBuilder<CommandSourceStack, Int> = Commands
-        .argument("lifes", IntegerArgumentType.integer(0, 9))
+        .argument("lifes", IntegerArgument.integer(0, 9))
     val lifesAddArgument: RequiredArgumentBuilder<CommandSourceStack, Int> = Commands
-        .argument("lifes", IntegerArgumentType.integer(-9, 9))
+        .argument("lifes", IntegerArgument.integer(-9, 9))
 
     fun nl(context: CommandContext<CommandSourceStack>): Int {
         context.getSource().sendSuccess({
@@ -86,7 +86,7 @@ object NLCommands {
     }
 
     fun nlSetLifes(ctx: CommandContext<CommandSourceStack>): Int {
-        val lifes = IntegerArgumentType.getInteger(ctx, lifesArgument.name)
+        val lifes = IntegerArgument.getInteger(ctx, lifesArgument.name)
         val player = ctx.getSource().player.requireNotNullOr {
             ctx.getSource().sendFailure(Component.translatable("commands.not_a_player"))
         }; if (player == null) return -1
@@ -98,7 +98,7 @@ object NLCommands {
     }
 
     fun nlSetLifesPlayers(ctx: CommandContext<CommandSourceStack>): Int {
-        val lifes = IntegerArgumentType.getInteger(ctx, lifesArgument.name)
+        val lifes = IntegerArgument.getInteger(ctx, lifesArgument.name)
         EntityArgument.getOptionalPlayers(ctx, playersArgument.name).forEach { player ->
             val old = player.lifes
             player.lifes = lifes
@@ -109,7 +109,7 @@ object NLCommands {
     }
 
     fun nlAddLifes(ctx: CommandContext<CommandSourceStack>): Int {
-        val lifes = IntegerArgumentType.getInteger(ctx, lifesArgument.name)
+        val lifes = IntegerArgument.getInteger(ctx, lifesArgument.name)
         val player = ctx.getSource().player.requireNotNullOr {
             ctx.getSource().sendFailure(Component.translatable("commands.not_a_player"))
         }; if (player == null) return -1
@@ -125,7 +125,7 @@ object NLCommands {
     }
 
     fun nlAddLifesPlayers(ctx: CommandContext<CommandSourceStack>): Int {
-        val lifes = IntegerArgumentType.getInteger(ctx, lifesArgument.name)
+        val lifes = IntegerArgument.getInteger(ctx, lifesArgument.name)
         EntityArgument.getOptionalPlayers(ctx, playersArgument.name).forEach { player ->
             val old = player.lifes
             player.lifes += lifes
@@ -188,7 +188,7 @@ object NLCommands {
                 .then(Commands.literal("set")
                     .requiresAdmin()
                     .then(lifesArgument
-                        .suggests { _, b -> b.suggestMany(1, 5, 9).buildFuture() }
+                        .suggestsServerOnly { _, _, b -> b.suggestMany(1, 5, 9).buildFuture() }
                         .executes(::nlSetLifes)
                         .then(playersArgument
                             .executes(::nlSetLifesPlayers)))
@@ -196,7 +196,7 @@ object NLCommands {
                 .then(Commands.literal("add")
                     .requiresAdmin()
                     .then(lifesAddArgument
-                        .suggests { _, b -> b.suggestMany(-1, -3, 1, 3).buildFuture() }
+                        .suggestsServerOnly { _, _, b -> b.suggestMany(-1, -3, 1, 3).buildFuture() }
                         .executes(::nlAddLifes)
                         .then(playersArgument
                             .executes(::nlAddLifesPlayers)))

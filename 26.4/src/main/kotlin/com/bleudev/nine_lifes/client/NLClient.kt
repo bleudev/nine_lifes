@@ -269,7 +269,7 @@ class NLClient : ClientModInitializer {
 
         graphics.pose().pushMatrix()
 
-        val translatePosition = { dx: Int, dy: Int ->
+        fun translatePosition(dx: Int, dy: Int) {
             graphics.pose().translate(-th * center_heart_info.scale / 2 + dx, (h - 45 - (h - dy)).toFloat())
         }
         when (heartPosition) {
