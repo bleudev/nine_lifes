@@ -1,7 +1,4 @@
-# 8.1: Urgent performance fix
-
-*Following the previous update, some mod users experienced significant FPS drops,
-which is why this fix has been released as a matter of urgency.*
+# 8.2
 
 ## Targets
 
@@ -12,10 +9,6 @@ which is why this fix has been released as a matter of urgency.*
 
 ## Changes
 
-## Fixes
+## Version updates
 
-- 26.4-snapshot-7 crashes (EffectsInInventory mixin error) (bleudev)
-- Many aspects of Nine Lifes were optimized. (bleudev [#182](https://github.com/bleudev/nine_lifes/pull/182))
-  - Post effect system
-  - Config system
-  - CBlur (Custom Blur) effect: *The strength of the effect may decrease; if you are a developer, please make adjustments.*
+- \[DEV] Update Gradle to `9.9.3`
