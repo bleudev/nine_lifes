@@ -113,7 +113,7 @@ modrinth {
     token.set(System.getenv("MODRINTH_TOKEN"))
     projectId.set("nine_lifes")
     versionNumber.set(project.version as String)
-    versionType.set("alpha")
+    versionType.set("release")
     uploadFile.set(tasks.jar)
     additionalFiles {
         sourcesJar(tasks.kotlinSourcesJar)
@@ -122,7 +122,7 @@ modrinth {
     changelog.set(project.property("changelog") as String)
     syncBodyFrom.set(project.property("readme") as String)
     gameVersions.addAll(
-        "26.4-snapshot-7",
+        "26.4",
     )
     loaders.add("fabric")
     environment = "client_and_server"
@@ -140,7 +140,7 @@ tasks.named("modrinth") {
 publishMods {
     file = tasks.jar.get().archiveFile
     changelog = project.property("changelog") as String
-    type = ALPHA
+    type = STABLE
     modLoaders.add("fabric")
     version.set("${project.version}")
 
@@ -149,7 +149,7 @@ publishMods {
         projectId.set("1704102")
         projectSlug.set("nine-lifes")
         minecraftVersions.addAll(
-            "26.3",
+            "26.4",
         )
         announcementTitle.set("Download from CurseForge")
         javaVersions.add(JavaVersion.VERSION_25)
